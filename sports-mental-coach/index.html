@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Sports Mental Coach — Mental performance coaching για αθλητές και ομάδες. Θεσσαλονίκη / Online.">
+<!-- PRIVACY: Block search engine indexing while site is in preview. Remove these 3 lines when going live. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<title>Γιώργος Αντωνίου — Sports Mental Coach | Θεσσαλονίκη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b1a;            /* very dark navy */
+    --bg-2: #0d1530;          /* navy section */
+    --bg-light: #f5f3ec;      /* warm off-white */
+    --text: #fff;
+    --text-dim: #cfd1d8;
+    --text-dark: #0d1530;     /* navy text on light bg */
+    --text-dark-dim: #4a4f5e;
+    --navy: #1a2a4f;
+    --navy-deep: #0d1530;
+    --accent: #d4a93d;        /* gold */
+    --accent-hover: #b08a2a;  /* darker gold */
+    --accent-soft: rgba(212,169,61,0.15);
+    --success: #22c55e;
+    --border: rgba(255,255,255,0.1);
+    --safe-l: env(safe-area-inset-left);
+    --safe-r: env(safe-area-inset-right);
+    --safe-t: env(safe-area-inset-top);
+    --safe-b: env(safe-area-inset-bottom);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    padding-top: var(--safe-t);
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: max(20px, var(--safe-l));
+    padding-right: max(20px, var(--safe-r));
+  }
+
+  /* ---------- HEADER ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(6,11,26,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .logo img {
+    height: 44px;
+    width: auto;
+    display: block;
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .logo .logo-text { display: none; } /* logo image includes the name */
+  @media (min-width: 1000px) {
+    .logo img { height: 50px; }
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    padding: 4px;
+    border: 1px solid var(--border);
+  }
+  .lang-toggle button {
+    background: transparent;
+    color: var(--text-dim);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 32px;
+    min-width: 40px;
+  }
+  .lang-toggle button.active {
+    background: var(--text);
+    color: #000;
+  }
+
+  /* ---------- NAVIGATION ---------- */
+  section[id], a[id] { scroll-margin-top: 84px; }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 10px;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .3s ease, opacity .2s ease;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: rgba(6,11,26,0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+    z-index: 90;
+  }
+  .nav-links.open { opacity: 1; visibility: visible; }
+  .nav-links a {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 24px;
+    padding: 12px 24px;
+  }
+  .nav-links a.nav-cta { color: var(--accent); }
+
+  @media (min-width: 920px) {
+    .nav-toggle { display: none; }
+    .nav-links {
+      position: static;
+      inset: auto;
+      flex-direction: row;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 1;
+      visibility: visible;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dim);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color .15s ease, background .15s ease;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.nav-cta {
+      background: var(--accent);
+      color: var(--navy-deep);
+      font-weight: 800;
+    }
+    .nav-links a.nav-cta:hover { background: var(--accent-hover); color: var(--navy-deep); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 80px 0 100px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.1) contrast(1.05);
+    opacity: 0.4;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 40%, transparent, rgba(6,11,26,0.7) 70%, rgba(6,11,26,1) 100%),
+      linear-gradient(180deg, rgba(6,11,26,0.4), rgba(6,11,26,0.95));
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(212,169,61,0.3);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 9vw, 84px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin: 0 0 20px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+  .accent-word {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .hero .sub {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--text-dim);
+    margin: 0 auto 32px;
+    max-width: 560px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy-deep);
+    font-weight: 800;
+    font-size: 17px;
+    padding: 16px 28px;
+    border-radius: 12px;
+    min-height: 52px;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    box-shadow: 0 8px 24px rgba(212,169,61,0.25);
+  }
+  .cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 10px 28px rgba(212,169,61,0.35); }
+  .cta:active { transform: translateY(0); }
+
+  .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .cta-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 28px;
+    border-radius: 12px;
+    min-height: 52px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .cta-outline:hover { border-color: var(--accent); background: rgba(212,169,61,0.08); }
+
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    aspect-ratio: 1/1;
+    border-radius: 24px;
+    background: #f5f3ec;
+    border: 2px solid rgba(212,169,61,0.55);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 18px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.35);
+  }
+  .hero-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .hero-badge {
+    position: relative;
+    border: 2px solid var(--accent);
+    padding: 24px 40px;
+    border-radius: 4px;
+    font-weight: 900;
+    font-size: clamp(20px, 4vw, 32px);
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1.1;
+    background: rgba(0,0,0,0.4);
+  }
+
+  @media (min-width: 900px) {
+    .hero { padding: 100px 0 120px; }
+    .hero-visual { max-width: 220px; }
+  }
+
+  /* ---------- TRUST ROW ---------- */
+  .trust {
+    padding: 30px 0 60px;
+  }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+  }
+  .trust-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- PAIN SECTION (dark with bg) ---------- */
+  .pain {
+    position: relative;
+    padding: 90px 0;
+    background:
+      linear-gradient(rgba(6,11,26,0.72), rgba(6,11,26,0.92)),
+      url('https://images.unsplash.com/photo-1577471488278-16eec37ffcc2?auto=format&fit=crop&w=1800&q=80') center/cover,
+      linear-gradient(135deg, #1a2a4f, #0d1530);
+    background-attachment: scroll, scroll, scroll;
+  }
+  .pain h2 {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 32px;
+    letter-spacing: -0.02em;
+    background: rgba(0,0,0,0.4);
+    display: inline-block;
+    padding: 16px 28px;
+    border-radius: 16px;
+  }
+  .pain .center { text-align: center; }
+  .pain ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 24px;
+    max-width: 720px;
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: #e5e7eb;
+  }
+  .pain li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+  }
+  .pain li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: 8px;
+    font-size: 24px;
+    line-height: 1;
+    top: 8px;
+  }
+  .pain .punch {
+    text-align: center;
+    font-size: clamp(18px, 2.5vw, 22px);
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: 16px;
+  }
+
+  /* ---------- LIGHT SECTIONS ---------- */
+  .light-section {
+    background: #fff;
+    color: var(--text-dark);
+    padding: 70px 0;
+  }
+  .light-section h2 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .light-section p {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--text-dark-dim);
+    margin: 0 0 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .photo-block {
+    aspect-ratio: 4/3;
+    background:
+      linear-gradient(135deg, #1a2a4f, #0d1530);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+    overflow: hidden;
+  }
+  @media (min-width: 800px) {
+    .two-col { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .two-col.reverse > :first-child { order: 2; }
+  }
+
+  /* ---------- BENEFITS (dark) ---------- */
+  .benefits {
+    background:
+      linear-gradient(rgba(6,11,26,0.88), rgba(6,11,26,0.92)),
+      url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1800&q=80') center/cover,
+      linear-gradient(135deg, #0d1530, #1a2a4f);
+    padding: 90px 0;
+    text-align: center;
+  }
+  .benefits h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .benefits .intro {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    color: var(--text-dim);
+    font-size: clamp(16px, 2vw, 19px);
+  }
+  .benefits ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 720px;
+    display: grid;
+    gap: 14px;
+    text-align: left;
+  }
+  .benefits li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.5;
+  }
+  .check {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--success);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    color: #000;
+    font-weight: 900;
+    font-size: 16px;
+    margin-top: 2px;
+  }
+  .benefits .closer {
+    margin-top: 36px;
+    color: var(--text-dim);
+    font-size: clamp(16px, 2vw, 19px);
+  }
+
+  /* ---------- PROGRAM CARD ---------- */
+  .program {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    padding: 70px 0;
+  }
+  .program-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .program-card h2 {
+    color: var(--accent);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+  }
+  .program-card p {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-dark-dim);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .program-banner {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    margin: 0 0 28px;
+    display: block;
+  }
+  .program-phases {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 880px;
+    margin: 40px auto 0;
+  }
+  @media (min-width: 700px) {
+    .program-phases { grid-template-columns: repeat(2, 1fr); }
+  }
+  .phase {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(13,21,48,0.06);
+    text-align: left;
+  }
+  .phase-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .phase h3 {
+    margin: 6px 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy-deep);
+  }
+  .phase p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-dark-dim);
+    line-height: 1.55;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how {
+    background:
+      linear-gradient(rgba(6,11,26,0.9), rgba(6,11,26,0.94)),
+      url('https://images.unsplash.com/photo-1577471488278-16eec37ffcc2?auto=format&fit=crop&w=1800&q=80') center/cover,
+      var(--bg);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .how h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .how .sub {
+    color: var(--text-dim);
+    margin: 0 0 48px;
+    font-size: clamp(16px, 2vw, 19px);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 800px) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+  .step {
+    padding: 32px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .step:hover { transform: translateY(-4px); border-color: rgba(212,169,61,0.5); }
+  .step-icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 36px;
+  }
+  .step h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .step p {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 15px;
+  }
+
+  /* ---------- COACH BIO ---------- */
+  .coach {
+    background: #fff;
+    color: var(--text-dark);
+    padding: 80px 0;
+  }
+  .coach-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .coach-photo {
+    aspect-ratio: 1;
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+    border-radius: 50%;
+    background:
+      linear-gradient(135deg, #1a2a4f, #0d1530);
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,0.5);
+    font-weight: 700;
+    font-size: 14px;
+    overflow: hidden;
+    border: 4px solid var(--accent);
+    box-shadow: 0 20px 50px rgba(13,21,48,0.15);
+  }
+  .coach h2 {
+    color: var(--accent);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+  }
+  .coach p {
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: var(--text-dark-dim);
+    margin: 0 0 14px;
+  }
+  .coach ul {
+    margin: 8px 0 16px;
+    padding: 0 0 0 20px;
+    color: var(--text-dark-dim);
+  }
+  .coach li { padding: 4px 0; }
+  .creds-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 24px 0 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  .creds-title:first-of-type { border-top: 3px solid var(--accent); padding-top: 16px; }
+  .creds-title .gold-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @media (min-width: 800px) {
+    .coach-grid { grid-template-columns: 360px 1fr; gap: 60px; }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats {
+    position: relative;
+    background:
+      linear-gradient(rgba(6,11,26,0.85), rgba(6,11,26,0.92)),
+      url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=80') center/cover;
+    padding: 80px 0;
+    text-align: center;
+    color: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 900;
+    margin: 0 0 48px;
+    letter-spacing: -0.02em;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (min-width: 700px) {
+    .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  }
+  .stat-num {
+    display: block;
+    font-size: clamp(40px, 8vw, 64px);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-num.stat-text {
+    font-size: clamp(28px, 6vw, 44px);
+    letter-spacing: 0.04em;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  /* ---------- ACTION IMAGE BLOCK ---------- */
+  .photo-block.has-image {
+    position: relative;
+    background: #0d1530;
+  }
+  .photo-block.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .6s ease;
+  }
+  .photo-block.has-image:hover img { transform: scale(1.05); }
+  .photo-block.has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(212,169,61,0.15));
+    pointer-events: none;
+  }
+
+  .testimonial-photo.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .coach-photo.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .coach-initials {
+    font-size: clamp(64px, 18vw, 96px);
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  /* ---------- GOLD DIVIDER ---------- */
+  .gold-line {
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 0 0 24px;
+  }
+  .light-section .gold-line { background: var(--accent); }
+  .center .gold-line { margin-left: auto; margin-right: auto; }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band {
+    position: relative;
+    background:
+      linear-gradient(rgba(6,11,26,0.82), rgba(6,11,26,0.9)),
+      url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1800&q=80') center/cover,
+      var(--bg);
+    text-align: center;
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+  .cta-band-title {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .cta-band-text {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: #e5e7eb;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.55;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+  }
+  .cta-band .cta { font-size: 18px; padding: 18px 32px; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials {
+    background:
+      linear-gradient(135deg, #0d1530, #060b1a);
+    padding: 80px 0;
+  }
+  .testimonials h2 {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 48px;
+    letter-spacing: -0.02em;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 800px) {
+    .testimonial-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  }
+  .testimonial {
+    text-align: center;
+  }
+  .testimonial-photo {
+    width: 120px; height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a2a4f, #0d1530);
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,0.85);
+    font-size: 48px; /* fallback emoji size */
+    font-weight: 600;
+    overflow: hidden;
+    border: 3px solid rgba(212,169,61,0.4);
+    line-height: 1;
+  }
+  .testimonial p {
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .testimonial .author {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    background: #fff;
+    color: var(--text-dark);
+    padding: 80px 0;
+  }
+  .faq h2 {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 900;
+    margin: 0 0 48px;
+    letter-spacing: -0.02em;
+  }
+  .faq-banner {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto 40px;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    display: block;
+  }
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    color: var(--text-dark);
+    text-align: left;
+    padding: 24px 40px 24px 0;
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 700;
+    position: relative;
+    line-height: 1.4;
+  }
+  .faq-question::after {
+    content: "+";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text-dark-dim);
+    transition: transform .25s ease;
+    line-height: 1;
+  }
+  .faq-item.open .faq-question::after {
+    content: "−";
+  }
+  .faq-answer {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .35s ease;
+  }
+  .faq-answer-inner {
+    padding: 0 0 24px;
+    color: var(--text-dark-dim);
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 500px;
+  }
+
+  /* ---------- CONTACT FORM ---------- */
+  .contact {
+    background:
+      linear-gradient(rgba(6,11,26,0.9), rgba(26,42,79,0.92)),
+      url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=80') center/cover,
+      linear-gradient(135deg, #060b1a, #1a2a4f);
+    padding: 80px 0 100px;
+    padding-bottom: max(80px, calc(80px + var(--safe-b)));
+  }
+  .contact-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .contact .sub {
+    color: var(--text-dim);
+    margin: 0 0 36px;
+    font-size: clamp(16px, 2vw, 19px);
+  }
+  .contact-direct {
+    margin: 0 0 36px;
+    font-size: clamp(15px, 1.8vw, 17px);
+  }
+  .contact-direct a {
+    color: var(--accent);
+    font-weight: 700;
+    border-bottom: 1px solid rgba(212,169,61,0.4);
+    padding-bottom: 2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .contact-direct a:hover {
+    color: #fff;
+    border-color: #fff;
+  }
+  .form {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+  }
+  .form label {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .form input,
+  .form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 16px; /* iOS no-zoom */
+    font-family: inherit;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .form input:focus,
+  .form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(212,169,61,0.08);
+  }
+  .form textarea { min-height: 120px; resize: vertical; }
+  .form button {
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    min-height: 52px;
+    margin-top: 8px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .form button:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .form-status {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--success);
+    min-height: 24px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 24px;
+  }
+  .social-row a {
+    width: 48px; height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-dim);
+    transition: color .15s ease, border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .social-row a:hover {
+    color: var(--navy-deep);
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .social-row svg { width: 24px; height: 24px; }
+
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    padding-bottom: max(32px, calc(32px + var(--safe-b)));
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  footer a { color: var(--text); }
+
+  /* ---------- ANIMATIONS ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Sports Mental Coach">
+      <img src="logo.png" alt="Sports Mental Coach" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span class="logo-text" data-el="Sports Mental Coach" data-en="Sports Mental Coach">Sports Mental Coach</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#program" data-el="Πρόγραμμα" data-en="Program">Πρόγραμμα</a>
+      <a href="#coach" data-el="Ο Coach" data-en="The Coach">Ο Coach</a>
+      <a href="#testimonials" data-el="Αθλητές" data-en="Athletes">Αθλητές</a>
+      <a href="#faq" data-el="FAQ" data-en="FAQ">FAQ</a>
+      <a href="#contact" class="nav-cta" data-el="Αίτηση" data-en="Apply">Αίτηση</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="lang-el" class="active" aria-pressed="true">EL</button>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="logo.png" alt="" class="hero-logo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="hero-badge" style="display:none;">SPORTS<br>MENTAL<br>COACH</div>
+      </div>
+      <div>
+        <h1
+          data-el='Προπόνησε το <span class="accent-word">μυαλό</span> σου. Ανέβασε το παιχνίδι σου.'
+          data-en='Train Your <span class="accent-word">Mind</span>. Elevate Your Game.'
+        >Προπόνησε το <span class="accent-word">μυαλό</span> σου. Ανέβασε το παιχνίδι σου.</h1>
+        <p class="sub"
+          data-el="Το 1-προς-1 πρόγραμμα Sports Mental Coaching που χτίζει νοοτροπία πρωταθλητή."
+          data-en="The 1-to-1 Sports Mental Coaching program that builds Elite Mentalities."
+        >Το 1-προς-1 πρόγραμμα Sports Mental Coaching που χτίζει νοοτροπία πρωταθλητή.</p>
+        <div class="hero-cta-group">
+          <a href="#contact" class="cta"
+            data-el="Κάνε αίτηση τώρα →"
+            data-en="Apply Now →"
+          >Κάνε αίτηση τώρα →</a>
+          <a href="#program" class="cta-outline"
+            data-el="Μάθε το πρόγραμμα"
+            data-en="See the program"
+          >Μάθε το πρόγραμμα</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-row">
+      <span class="trust-item" data-el="Super League" data-en="Super League">Super League</span>
+      <span class="trust-item" data-el="Ποδόσφαιρο" data-en="Football">Ποδόσφαιρο</span>
+      <span class="trust-item" data-el="Μπάσκετ" data-en="Basketball">Μπάσκετ</span>
+      <span class="trust-item" data-el="Βόλεϊ" data-en="Volleyball">Βόλεϊ</span>
+      <span class="trust-item" data-el="Τένις" data-en="Tennis">Τένις</span>
+      <span class="trust-item" data-el="Fitness" data-en="Fitness">Fitness</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="container">
+    <div class="center">
+      <h2 data-el="Συμβαίνει και σε σένα;" data-en="Is This Happening to You?">Συμβαίνει και σε σένα;</h2>
+    </div>
+    <ul>
+      <li data-el="Στην προπόνηση είσαι κορυφαίος, αλλά στο ματς δεν παίζεις το ίδιο."
+          data-en="You dominate in training but can't replicate it on game day.">
+        Στην προπόνηση είσαι κορυφαίος, αλλά στο ματς δεν παίζεις το ίδιο.
+      </li>
+      <li data-el="Παίζεις σπουδαία μόνο λίγες φορές τη σεζόν αντί κάθε εβδομάδα."
+          data-en="You perform your best a few times a season instead of every week.">
+        Παίζεις σπουδαία μόνο λίγες φορές τη σεζόν αντί κάθε εβδομάδα.
+      </li>
+      <li data-el="Λυγίζεις στην πίεση αντί να μεγαλώνεις μέσα σε αυτήν."
+          data-en="You crumble under pressure instead of rising to the occasion.">
+        Λυγίζεις στην πίεση αντί να μεγαλώνεις μέσα σε αυτήν.
+      </li>
+      <li data-el="Όσο σκληρά κι αν δουλεύεις, δεν παίρνεις τις ευκαιρίες που αξίζεις."
+          data-en="No matter how hard you work, you're not getting the chances you deserve.">
+        Όσο σκληρά κι αν δουλεύεις, δεν παίρνεις τις ευκαιρίες που αξίζεις.
+      </li>
+    </ul>
+    <p class="punch" data-el="Δεν είσαι μόνος…" data-en="You're not alone…">Δεν είσαι μόνος…</p>
+  </div>
+</section>
+
+<!-- SPORT IS BRUTAL -->
+<section class="light-section">
+  <div class="container">
+    <div class="two-col reverse">
+      <div class="photo-block has-image" aria-hidden="true">
+        <img src="talento.jpg"
+             alt="" loading="lazy"
+             onerror="this.parentElement.classList.remove('has-image'); this.parentElement.textContent='[ Βάλε talento.jpg στον φάκελο ]';">
+      </div>
+      <div>
+        <div class="gold-line"></div>
+        <h2 data-el='Όταν το <span class="accent-word">ταλέντο</span> δεν αρκεί'
+            data-en='When <span class="accent-word">Talent</span> Isn&apos;t Enough'>Όταν το <span class="accent-word">ταλέντο</span> δεν αρκεί</h2>
+        <p data-el="Δουλεύεις σκληρά. Έχεις ταλέντο. Όμως στις κρίσιμες στιγμές, κάτι σε μπλοκάρει."
+           data-en="You train hard. You have talent. But in the crucial moments, something blocks you.">
+          Δουλεύεις σκληρά. Έχεις ταλέντο. Όμως στις κρίσιμες στιγμές, κάτι σε μπλοκάρει.
+        </p>
+        <p data-el="Η φυσική κατάσταση και η τεχνική δεν αρκούν όταν το μυαλό δεν είναι μαζί σου. Εκεί κρίνεται το παιχνίδι — και εκεί έρχεται το mental coaching."
+           data-en="Fitness and technique aren't enough when your mind isn't with you. That's where the game is decided — and that's where mental coaching comes in.">
+          Η φυσική κατάσταση και η τεχνική δεν αρκούν όταν το μυαλό δεν είναι μαζί σου. Εκεί κρίνεται το παιχνίδι — και εκεί έρχεται το mental coaching.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <h2 data-el="Πώς θα γίνεις Peak Performer" data-en="Well, you'd be a Peak Performer">
+      Πώς θα γίνεις Peak Performer
+    </h2>
+    <p class="intro" data-el="Οι Peak Performers δεν είναι πάντα οι πιο ταλαντούχοι ή οι πιο τεχνικά καταρτισμένοι. Έχουν όμως κατακτήσει το πιο δύσκολο κομμάτι του αθλητισμού — το νοητικό παιχνίδι."
+       data-en="Peak Performers are not always the most gifted or the most technical. But they all have one thing in common — they have mastered the Mental Game.">
+      Οι Peak Performers δεν είναι πάντα οι πιο ταλαντούχοι ή οι πιο τεχνικά καταρτισμένοι. Έχουν όμως κατακτήσει το πιο δύσκολο κομμάτι του αθλητισμού — το νοητικό παιχνίδι.
+    </p>
+    <ul>
+      <li><span class="check">✓</span><span
+        data-el="Ψυχραιμία σε στιγμές υψηλής πίεσης"
+        data-en="Zen-like calm in high-pressure moments">Ψυχραιμία σε στιγμές υψηλής πίεσης</span></li>
+      <li><span class="check">✓</span><span
+        data-el="Μετατροπή του άγχους σε καύσιμο για κορυφαίες εμφανίσεις"
+        data-en="Turning anxiety into fuel for top performances">Μετατροπή του άγχους σε καύσιμο για κορυφαίες εμφανίσεις</span></li>
+      <li><span class="check">✓</span><span
+        data-el="Ακλόνητη αυτοπεποίθηση παρά τα λάθη ή τις αποτυχίες"
+        data-en="Unshakable self-confidence despite mistakes or failures">Ακλόνητη αυτοπεποίθηση παρά τα λάθη ή τις αποτυχίες</span></li>
+      <li><span class="check">✓</span><span
+        data-el="Άμεση ανάκαμψη μετά από τραυματισμούς ή αποκλεισμούς"
+        data-en="Instant resilience after setbacks like injuries or being dropped">Άμεση ανάκαμψη μετά από τραυματισμούς ή αποκλεισμούς</span></li>
+    </ul>
+    <p class="closer" data-el="Και τα καλά νέα; Μπορείς να το πετύχεις κι εσύ…"
+       data-en="And the good news is, you can achieve these too…">
+      Και τα καλά νέα; Μπορείς να το πετύχεις κι εσύ…
+    </p>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program" id="program">
+  <div class="container">
+    <div class="program-card">
+      <img class="program-banner"
+           src="https://images.unsplash.com/photo-1579487685737-e435a87b2518?auto=format&fit=crop&w=1400&q=80"
+           alt="" loading="lazy" referrerpolicy="no-referrer"
+           onerror="this.style.display='none';">
+      <h2 data-el="Το πρόγραμμα Peak Performer"
+          data-en="Introducing Peak Performer">Το πρόγραμμα Peak Performer</h2>
+      <p data-el="Ένα πρόγραμμα 8 εβδομάδων, σχεδιασμένο να ξεκλειδώσει τις δυνατότητές σου με αποδεδειγμένες μεθόδους performance psychology. Μαθαίνεις να κυριαρχείς σε κάθε εμφάνιση, εβδομάδα μετά την εβδομάδα."
+         data-en="An 8-week program designed to unlock your full potential using proven performance psychology strategies. You'll learn how to dominate every performance, week after week.">
+        Ένα πρόγραμμα 8 εβδομάδων, σχεδιασμένο να ξεκλειδώσει τις δυνατότητές σου με αποδεδειγμένες μεθόδους performance psychology. Μαθαίνεις να κυριαρχείς σε κάθε εμφάνιση, εβδομάδα μετά την εβδομάδα.
+      </p>
+    </div>
+
+    <div class="program-phases">
+      <div class="phase">
+        <span class="phase-num" data-el="Εβδομάδες 1–2" data-en="Weeks 1–2">Εβδομάδες 1–2</span>
+        <h3 data-el="Αξιολόγηση & Στόχοι" data-en="Assessment & Goals">Αξιολόγηση & Στόχοι</h3>
+        <p data-el="Χαρτογραφούμε το νοητικό σου προφίλ με ψυχομετρικά εργαλεία, εντοπίζουμε τα εμπόδια και θέτουμε ξεκάθαρους, μετρήσιμους στόχους."
+           data-en="We map your mental profile with psychometric tools, identify the blocks, and set clear, measurable goals.">
+          Χαρτογραφούμε το νοητικό σου προφίλ με ψυχομετρικά εργαλεία, εντοπίζουμε τα εμπόδια και θέτουμε ξεκάθαρους, μετρήσιμους στόχους.
+        </p>
+      </div>
+      <div class="phase">
+        <span class="phase-num" data-el="Εβδομάδες 3–4" data-en="Weeks 3–4">Εβδομάδες 3–4</span>
+        <h3 data-el="Διαχείριση Πίεσης & Άγχους" data-en="Pressure & Anxiety Management">Διαχείριση Πίεσης & Άγχους</h3>
+        <p data-el="Μαθαίνεις τεχνικές αναπνοής, αυτορρύθμισης και νοητικής προετοιμασίας για να παραμένεις ψύχραιμος όταν ανεβαίνει η ένταση."
+           data-en="You learn breathing, self-regulation and mental-prep techniques to stay calm when the stakes rise.">
+          Μαθαίνεις τεχνικές αναπνοής, αυτορρύθμισης και νοητικής προετοιμασίας για να παραμένεις ψύχραιμος όταν ανεβαίνει η ένταση.
+        </p>
+      </div>
+      <div class="phase">
+        <span class="phase-num" data-el="Εβδομάδες 5–6" data-en="Weeks 5–6">Εβδομάδες 5–6</span>
+        <h3 data-el="Αυτοπεποίθηση & Εστίαση" data-en="Confidence & Focus">Αυτοπεποίθηση & Εστίαση</h3>
+        <p data-el="Χτίζουμε ακλόνητη αυτοπεποίθηση και ικανότητα συγκέντρωσης, ώστε να μπαίνεις στο παιχνίδι με καθαρό μυαλό σε κάθε εμφάνιση."
+           data-en="We build unshakable confidence and focus, so you enter every performance with a clear mind.">
+          Χτίζουμε ακλόνητη αυτοπεποίθηση και ικανότητα συγκέντρωσης, ώστε να μπαίνεις στο παιχνίδι με καθαρό μυαλό σε κάθε εμφάνιση.
+        </p>
+      </div>
+      <div class="phase">
+        <span class="phase-num" data-el="Εβδομάδες 7–8" data-en="Weeks 7–8">Εβδομάδες 7–8</span>
+        <h3 data-el="Ανθεκτικότητα & Εφαρμογή" data-en="Resilience & Application">Ανθεκτικότητα & Εφαρμογή</h3>
+        <p data-el="Εδραιώνουμε τις νέες δεξιότητες, χτίζουμε ανθεκτικότητα μετά από αποτυχίες και φτιάχνουμε ρουτίνα που εφαρμόζεις μόνος σου μετά το πρόγραμμα."
+           data-en="We lock in the new skills, build resilience after setbacks, and create a routine you can apply on your own after the program.">
+          Εδραιώνουμε τις νέες δεξιότητες, χτίζουμε ανθεκτικότητα μετά από αποτυχίες και φτιάχνουμε ρουτίνα που εφαρμόζεις μόνος σου μετά το πρόγραμμα.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <h2 data-el="Πώς λειτουργεί" data-en="Here's How It Works">Πώς λειτουργεί</h2>
+    <p class="sub" data-el="Μέσα από 1-προς-1 συνεδρίες θα:"
+       data-en="Through 1-to-1 Coaching Sessions You'll:">
+      Μέσα από 1-προς-1 συνεδρίες θα:
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📋</div>
+        <h3 data-el="1. Αξιολόγηση" data-en="1. Assessment">1. Αξιολόγηση</h3>
+        <p data-el="Χαρτογραφούμε τα δυνατά σου σημεία και τα νοητικά εμπόδια."
+           data-en="We map your strengths and the mental blocks holding you back.">
+          Χαρτογραφούμε τα δυνατά σου σημεία και τα νοητικά εμπόδια.
+        </p>
+      </div>
+      <div class="step">
+        <div class="step-icon">💬</div>
+        <h3 data-el="2. Συνεδρίες 1-προς-1" data-en="2. 1-to-1 Sessions">2. Συνεδρίες 1-προς-1</h3>
+        <p data-el="Online ή δια ζώσης στη Θεσσαλονίκη, προσαρμοσμένες στο άθλημά σου."
+           data-en="Online or in-person in Thessaloniki, tailored to your sport.">
+          Online ή δια ζώσης στη Θεσσαλονίκη, προσαρμοσμένες στο άθλημά σου.
+        </p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🧠</div>
+        <h3 data-el="3. Νοητικά εργαλεία" data-en="3. Mental Tools">3. Νοητικά εργαλεία</h3>
+        <p data-el="Παίρνεις πρακτικές τεχνικές που εφαρμόζεις άμεσα στο ματς."
+           data-en="You take practical techniques you apply immediately on game day.">
+          Παίρνεις πρακτικές τεχνικές που εφαρμόζεις άμεσα στο ματς.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<section class="coach" id="coach">
+  <div class="container">
+    <div class="coach-grid">
+      <div class="coach-photo" aria-hidden="true">
+        <span class="coach-initials">ΓΑ</span>
+      </div>
+      <div>
+        <div class="gold-line"></div>
+        <h2 data-el="Γνώρισε τον coach" data-en="Meet the Coach">Γνώρισε τον coach</h2>
+        <p data-el="Είμαι ο <strong>Γιώργος Αντωνίου</strong>, Sports Mental Coach με έδρα τη Θεσσαλονίκη. Από τα 4 μου χρόνια ζω μέσα στον αθλητισμό. Έχω εμπειρία όχι μόνο ως αθλητής αλλά και ως προπονητής — 40 χρόνια συνολικά και σε περισσότερες από 10 ομάδες ποδοσφαίρου — έχοντας βιώσει από κοντά τις απαιτήσεις, την πίεση, τις επιτυχίες και τις απογοητεύσεις του ανταγωνιστικού αθλητισμού. Τα τελευταία 10 χρόνια, παράλληλα με το ποδόσφαιρο, παίζω τένις, ενώ παρακολουθώ με πάθος μπάσκετ και βόλεϊ. Η καθημερινότητά μου παραμένει βαθιά συνδεδεμένη με τον χώρο του performance sport και τη νοοτροπία υψηλής απόδοσης."
+           data-en="I'm <strong>George Antoniou</strong>, a Sports Mental Coach based in Thessaloniki. Since the age of 4 I've been immersed in sport. I have experience not only as an athlete but also as a coach — 40 years in total and across more than 10 football teams — having experienced first-hand the demands, the pressure, the triumphs and the disappointments of competitive sport. For the past 10 years, alongside football, I play tennis, while passionately following basketball and volleyball. My daily life remains deeply connected to the world of performance sport and the high-performance mindset.">
+          Είμαι ο <strong>Γιώργος Αντωνίου</strong>, Sports Mental Coach με έδρα τη Θεσσαλονίκη. Από τα 4 μου χρόνια ζω μέσα στον αθλητισμό. Έχω εμπειρία όχι μόνο ως αθλητής αλλά και ως προπονητής — 40 χρόνια συνολικά και σε περισσότερες από 10 ομάδες ποδοσφαίρου — έχοντας βιώσει από κοντά τις απαιτήσεις, την πίεση, τις επιτυχίες και τις απογοητεύσεις του ανταγωνιστικού αθλητισμού. Τα τελευταία 10 χρόνια, παράλληλα με το ποδόσφαιρο, παίζω τένις, ενώ παρακολουθώ με πάθος μπάσκετ και βόλεϊ. Η καθημερινότητά μου παραμένει βαθιά συνδεδεμένη με τον χώρο του performance sport και τη νοοτροπία υψηλής απόδοσης.
+        </p>
+        <p data-el="Έχω <strong>21 χρόνια εμπειρίας στο coaching και το fitness</strong>, εκ των οποίων τα 17 στην αλυσίδα Curves, όπου παραμένω <strong>Coach Πωλήσεων &amp; Εκπαιδευτής</strong>. Σήμερα εργάζομαι ως <strong>Sports Mental Coach</strong> με αθλητές από διάφορα αθλήματα — ομαδικά και ατομικά."
+           data-en="I have <strong>21 years of experience in coaching and fitness</strong>, 17 of them at the Curves chain, where I remain a <strong>Sales Coach &amp; Trainer</strong>. Today I work as a <strong>Sports Mental Coach</strong> with athletes from various sports — team and individual.">
+          Έχω <strong>21 χρόνια εμπειρίας στο coaching και το fitness</strong>, εκ των οποίων τα 17 στην αλυσίδα Curves, όπου παραμένω <strong>Coach Πωλήσεων &amp; Εκπαιδευτής</strong>. Σήμερα εργάζομαι ως <strong>Sports Mental Coach</strong> με αθλητές από διάφορα αθλήματα — ομαδικά και ατομικά.
+        </p>
+        <p data-el="Η προσέγγισή μου συνδυάζει επιστημονικά τεκμηριωμένες μεθόδους performance psychology και ψυχομετρικά εργαλεία με τη βιωμένη εμπειρία ενός coach που έχει περάσει από κάθε πλευρά του αθλητισμού."
+           data-en="My approach combines evidence-based performance psychology methods and psychometric tools with the lived experience of a coach who has been through every side of sport.">
+          Η προσέγγισή μου συνδυάζει επιστημονικά τεκμηριωμένες μεθόδους performance psychology και ψυχομετρικά εργαλεία με τη βιωμένη εμπειρία ενός coach που έχει περάσει από κάθε πλευρά του αθλητισμού.
+        </p>
+
+        <h4 class="creds-title"><span class="gold-dot"></span><span
+            data-el="Σπουδές & Πιστοποιήσεις"
+            data-en="Education & Certifications">Σπουδές & Πιστοποιήσεις</span></h4>
+        <ul>
+          <li data-el="Υποψήφιος Διδάκτορας ΤΕΦΑΑ"
+              data-en="PhD Candidate, School of Physical Education & Sport Science">Υποψήφιος Διδάκτορας ΤΕΦΑΑ</li>
+          <li data-el="MSc Human Performance"
+              data-en="MSc Human Performance">MSc Human Performance</li>
+          <li data-el="MSc Sports Psychology (σε εξέλιξη)"
+              data-en="MSc Sports Psychology (in progress)">MSc Sports Psychology (σε εξέλιξη)</li>
+          <li data-el="BSc Sports Science"
+              data-en="BSc Sports Science">BSc Sports Science</li>
+          <li data-el="Certified Mental Performance Coach"
+              data-en="Certified Mental Performance Coach">Certified Mental Performance Coach</li>
+          <li data-el="UEFA B — Δίπλωμα Προπονητικής Ποδοσφαίρου"
+              data-en="UEFA B — Football Coaching License">UEFA B — Δίπλωμα Προπονητικής Ποδοσφαίρου</li>
+        </ul>
+
+        <h4 class="creds-title"><span class="gold-dot"></span><span
+            data-el="Επαγγελματική Εμπειρία"
+            data-en="Professional Experience">Επαγγελματική Εμπειρία</span></h4>
+        <ul>
+          <li data-el="21 χρόνια στο coaching & fitness industry"
+              data-en="21 years in coaching & the fitness industry">21 χρόνια στο coaching & fitness industry</li>
+          <li data-el="17 χρόνια Coach στην αλυσίδα Curves"
+              data-en="17 years Coach at the Curves chain">17 χρόνια Coach στην αλυσίδα Curves</li>
+          <li data-el="Coach Πωλήσεων & Εκπαιδευτής — Curves"
+              data-en="Sales Coach & Trainer — Curves">Coach Πωλήσεων & Εκπαιδευτής — Curves</li>
+          <li data-el="Sports Mental Coach — ατομικοί & ομαδικοί αθλητές"
+              data-en="Sports Mental Coach — individual & team athletes">Sports Mental Coach — ατομικοί & ομαδικοί αθλητές</li>
+        </ul>
+
+        <h4 class="creds-title"><span class="gold-dot"></span><span
+            data-el="Συνεχής Εκπαίδευση"
+            data-en="Continuous Learning">Συνεχής Εκπαίδευση</span></h4>
+        <ul>
+          <li data-el="Σεμινάρια Tony Robbins"
+              data-en="Tony Robbins seminars">Σεμινάρια Tony Robbins</li>
+          <li data-el="«Αποφασίζω» — προγράμματα προσωπικής ανάπτυξης"
+              data-en="“Apofasizo” — personal development programs">«Αποφασίζω» — προγράμματα προσωπικής ανάπτυξης</li>
+          <li data-el="«Speakers» — εκπαιδευτικά σεμινάρια"
+              data-en="“Speakers” — training seminars">«Speakers» — εκπαιδευτικά σεμινάρια</li>
+          <li data-el="«Update Yourself» (Ξενάκης)"
+              data-en="“Update Yourself” (Xenakis)">«Update Yourself» (Ξενάκης)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <h2 data-el="Αριθμοί που μετράνε" data-en="Numbers That Matter">Αριθμοί που μετράνε</h2>
+    <div class="stats-grid">
+      <div>
+        <span class="stat-num" data-count="25">0</span>
+        <span class="stat-label" data-el="Αθλητές" data-en="Athletes">Αθλητές</span>
+      </div>
+      <div>
+        <span class="stat-num" data-count="100">0</span>
+        <span class="stat-label" data-el="Συνεδρίες" data-en="Sessions">Συνεδρίες</span>
+      </div>
+      <div>
+        <span class="stat-num" data-count="21">0</span>
+        <span class="stat-label" data-el="Χρόνια στο coaching" data-en="Years coaching">Χρόνια στο coaching</span>
+      </div>
+      <div>
+        <span class="stat-num" data-count="40">0</span>
+        <span class="stat-label" data-el="Χρόνια στον αθλητισμό" data-en="Years in sport">Χρόνια στον αθλητισμό</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <h2 class="cta-band-title"
+        data-el="Έτοιμος να χτίσεις το mindset του πρωταθλητή;"
+        data-en="Ready to build a champion's mindset?">Έτοιμος να χτίσεις το mindset του πρωταθλητή;</h2>
+    <a href="#contact" class="cta"
+       data-el="Κάνε αίτηση τώρα"
+       data-en="Submit My Application">Κάνε αίτηση τώρα</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <h2 data-el="Τι λένε οι αθλητές" data-en="What Others Are Saying">Τι λένε οι αθλητές</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="testimonial-photo has-image" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&h=400&q=80"
+               alt="" loading="lazy" referrerpolicy="no-referrer"
+               onerror="this.parentElement.classList.remove('has-image'); this.parentElement.textContent='⚽';">
+        </div>
+        <p data-el="«Ήξερα ότι το νοητικό κομμάτι του αθλήματος ήταν σημαντικό, αλλά δεν ήξερα από πού να ξεκινήσω. Από τις πρώτες συνεδρίες ένιωσα τη διαφορά — μπαίνω στο γήπεδο με καθαρό μυαλό και εμπιστοσύνη.»"
+           data-en="“I knew that working on the mental aspect of the game was important but wasn't quite sure where to start. From the very first sessions I felt the difference — I step on the pitch with a clear mind and confidence.”">
+          «Ήξερα ότι το νοητικό κομμάτι του αθλήματος ήταν σημαντικό, αλλά δεν ήξερα από πού να ξεκινήσω. Από τις πρώτες συνεδρίες ένιωσα τη διαφορά — μπαίνω στο γήπεδο με καθαρό μυαλό και εμπιστοσύνη.»
+        </p>
+        <p class="author"
+           data-el="— [ Όνομα Αθλητή ], Ποδόσφαιρο"
+           data-en="— [ Athlete Name ], Football">— [ Όνομα Αθλητή ], Ποδόσφαιρο</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-photo has-image" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=400&h=400&q=80"
+               alt="" loading="lazy" referrerpolicy="no-referrer"
+               onerror="this.parentElement.classList.remove('has-image'); this.parentElement.textContent='🎾';">
+        </div>
+        <p data-el="«Η αποθεραπεία μετά τον τραυματισμό μου ήταν από τις πιο δύσκολες φάσεις της ζωής μου. Ο σωματικός πόνος είναι ένα πράγμα, αλλά το νοητικό βάρος ήταν πολύ μεγαλύτερο. Με τη σωστή καθοδήγηση κατάφερα να επανέλθω δυνατότερος.»"
+           data-en="“Recovering from my injury has been one of the hardest phases of my life. The physical pain is one thing, but the mental weight was even bigger. With the right guidance I came back stronger.”">
+          «Η αποθεραπεία μετά τον τραυματισμό μου ήταν από τις πιο δύσκολες φάσεις της ζωής μου. Ο σωματικός πόνος είναι ένα πράγμα, αλλά το νοητικό βάρος ήταν πολύ μεγαλύτερο. Με τη σωστή καθοδήγηση κατάφερα να επανέλθω δυνατότερος.»
+        </p>
+        <p class="author"
+           data-el="— [ Όνομα Αθλητή/τριας ], Τένις"
+           data-en="— [ Athlete Name ], Tennis">— [ Όνομα Αθλητή/τριας ], Τένις</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-photo has-image" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1577416336755-0b86c3e4f1d8?auto=format&fit=crop&w=400&h=400&q=80"
+               alt="" loading="lazy" referrerpolicy="no-referrer"
+               onerror="this.parentElement.classList.remove('has-image'); this.parentElement.textContent='🏀';">
+        </div>
+        <p data-el="«Η συνεργασία μας με βοήθησε να νιώθω <strong>πιο σταθερός νοητικά και με αυτοπεποίθηση</strong>. Σε δύσκολες φάσεις μπορούσα να <strong>επεξεργάζομαι τα πράγματα με καθαρότητα</strong> αντί να με κυριεύει το άγχος.»"
+           data-en="“Working together helped me feel <strong>more mentally stable and confident</strong>. During difficult phases I could <strong>process things with clarity</strong> instead of being overwhelmed.”">
+          «Η συνεργασία μας με βοήθησε να νιώθω πιο σταθερός νοητικά και με αυτοπεποίθηση. Σε δύσκολες φάσεις μπορούσα να επεξεργάζομαι τα πράγματα με καθαρότητα αντί να με κυριεύει το άγχος.»
+        </p>
+        <p class="author"
+           data-el="— [ Όνομα Αθλητή ], Επαγγελματίας"
+           data-en="— [ Athlete Name ], Professional">— [ Όνομα Αθλητή ], Επαγγελματίας</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <img class="faq-banner"
+         src="basketball.jpg"
+         alt="" loading="lazy"
+         onerror="this.style.display='none';">
+    <h2 data-el="Συχνές Ερωτήσεις" data-en="FAQs">Συχνές Ερωτήσεις</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Πού και πώς γίνονται οι συνεδρίες;"
+                data-en="Where and how does coaching take place?">
+          Πού και πώς γίνονται οι συνεδρίες;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Οι συνεδρίες γίνονται είτε δια ζώσης στη Θεσσαλονίκη, είτε online μέσω Zoom/Google Meet. Επιλέγεις αυτό που σε εξυπηρετεί καλύτερα ανάλογα με το πρόγραμμα και την τοποθεσία σου."
+               data-en="Sessions take place either in-person in Thessaloniki, or online via Zoom/Google Meet. You choose what works best based on your schedule and location.">
+            Οι συνεδρίες γίνονται είτε δια ζώσης στη Θεσσαλονίκη, είτε online μέσω Zoom/Google Meet. Επιλέγεις αυτό που σε εξυπηρετεί καλύτερα ανάλογα με το πρόγραμμα και την τοποθεσία σου.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Δεν μπορώ να δεσμευτώ για 8 εβδομάδες — γιατί να μη γίνει μία μόνο συνεδρία;"
+                data-en="I can't commit to 8 weeks, why can't I just book one session?">
+          Δεν μπορώ να δεσμευτώ για 8 εβδομάδες — γιατί να μη γίνει μία μόνο συνεδρία;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Οι νοητικές δεξιότητες χτίζονται με επανάληψη και σταθερή δουλειά, όπως ακριβώς η σωματική προετοιμασία. Μία μόνο συνεδρία μπορεί να σου δώσει εργαλεία, αλλά για ουσιαστική αλλαγή χρειάζεται διάρκεια. Αν δεν είσαι σίγουρος, ξεκινάμε με μια γνωριμία χωρίς δέσμευση."
+               data-en="Mental skills are built through repetition and consistent practice, exactly like physical preparation. A single session can give you tools, but real change requires time. If you're unsure, we start with a no-obligation intro call.">
+            Οι νοητικές δεξιότητες χτίζονται με επανάληψη και σταθερή δουλειά, όπως ακριβώς η σωματική προετοιμασία. Μία μόνο συνεδρία μπορεί να σου δώσει εργαλεία, αλλά για ουσιαστική αλλαγή χρειάζεται διάρκεια. Αν δεν είσαι σίγουρος, ξεκινάμε με μια γνωριμία χωρίς δέσμευση.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Μπορώ να συνεργαστώ μαζί σου για μικρότερο/μεγαλύτερο χρονικό διάστημα;"
+                data-en="Can I work with you for a shorter/longer period of time?">
+          Μπορώ να συνεργαστώ μαζί σου για μικρότερο/μεγαλύτερο χρονικό διάστημα;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Ναι. Πέρα από το βασικό πρόγραμμα 8 εβδομάδων, υπάρχουν και επιλογές μακροχρόνιας συνεργασίας για αθλητές που θέλουν συνεχή υποστήριξη μέσα στη σεζόν, καθώς και πιο σύντομες παρεμβάσεις για συγκεκριμένους στόχους."
+               data-en="Yes. Beyond the core 8-week program, there are long-term options for athletes who want ongoing support throughout the season, as well as shorter focused interventions for specific goals.">
+            Ναι. Πέρα από το βασικό πρόγραμμα 8 εβδομάδων, υπάρχουν και επιλογές μακροχρόνιας συνεργασίας για αθλητές που θέλουν συνεχή υποστήριξη μέσα στη σεζόν, καθώς και πιο σύντομες παρεμβάσεις για συγκεκριμένους στόχους.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Πώς θα ξέρω αν αυτό θα δουλέψει για μένα;"
+                data-en="How do I know if this will work for me?">
+          Πώς θα ξέρω αν αυτό θα δουλέψει για μένα;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Η μέθοδος που χρησιμοποιώ βασίζεται σε επιστημονικά τεκμηριωμένες τεχνικές performance psychology — όχι σε υποσχέσεις. Στην πρώτη συνεδρία γνωριμίας αξιολογούμε μαζί τι θέλεις να πετύχεις και αν η προσέγγισή μου ταιριάζει στις ανάγκες και τους στόχους σου, με πλήρη ειλικρίνεια και διαφάνεια από την αρχή."
+               data-en="The approach I use is grounded in evidence-based performance psychology — not promises. In the first intro session we evaluate together what you want to achieve and whether my approach fits your needs and goals, with full honesty and transparency from the start.">
+            Η μέθοδος που χρησιμοποιώ βασίζεται σε επιστημονικά τεκμηριωμένες τεχνικές performance psychology — όχι σε υποσχέσεις. Στην πρώτη συνεδρία γνωριμίας αξιολογούμε μαζί τι θέλεις να πετύχεις και αν η προσέγγισή μου ταιριάζει στις ανάγκες και τους στόχους σου, με πλήρη ειλικρίνεια και διαφάνεια από την αρχή.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Είναι μόνο για επαγγελματίες αθλητές;"
+                data-en="Is this coaching only for professional athletes?">
+          Είναι μόνο για επαγγελματίες αθλητές;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Όχι. Συνεργάζομαι με αθλητές κάθε επιπέδου και κάθε αθλήματος — ομαδικού ή ατομικού — από νεαρούς που στοχεύουν σε ακαδημίες, ερασιτέχνες, μέχρι επαγγελματίες. Η ανάγκη για νοητική ετοιμότητα δεν εξαρτάται από το επίπεδο· εξαρτάται από το πόσο σοβαρά θέλεις να φτάσεις στις δυνατότητές σου."
+               data-en="No. I work with athletes of all levels and sports — team or individual — from young players targeting academies, to amateurs, all the way to professionals. The need for mental readiness doesn't depend on level; it depends on how seriously you want to reach your potential.">
+            Όχι. Συνεργάζομαι με αθλητές κάθε επιπέδου και κάθε αθλήματος — ομαδικού ή ατομικού — από νεαρούς που στοχεύουν σε ακαδημίες, ερασιτέχνες, μέχρι επαγγελματίες. Η ανάγκη για νοητική ετοιμότητα δεν εξαρτάται από το επίπεδο· εξαρτάται από το πόσο σοβαρά θέλεις να φτάσεις στις δυνατότητές σου.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Μπορεί να με βοηθήσει και σε άλλους τομείς της ζωής μου;"
+                data-en="Can this coaching help me in multiple areas of life?">
+          Μπορεί να με βοηθήσει και σε άλλους τομείς της ζωής μου;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Απολύτως. Οι νοητικές δεξιότητες που χτίζουμε — διαχείριση πίεσης, αυτοπεποίθηση, εστίαση, διαχείριση συναισθημάτων — μεταφέρονται φυσικά στις σπουδές, στις σχέσεις και στην προσωπική ζωή. Πολλοί αθλητές μου αναφέρουν θετικές αλλαγές και εκτός γηπέδου."
+               data-en="Absolutely. The mental skills we build — managing pressure, confidence, focus, emotional regulation — transfer naturally to studies, relationships, and personal life. Many of my athletes report positive changes off the field too.">
+            Απολύτως. Οι νοητικές δεξιότητες που χτίζουμε — διαχείριση πίεσης, αυτοπεποίθηση, εστίαση, διαχείριση συναισθημάτων — μεταφέρονται φυσικά στις σπουδές, στις σχέσεις και στην προσωπική ζωή. Πολλοί αθλητές μου αναφέρουν θετικές αλλαγές και εκτός γηπέδου.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Τι γίνεται αν δεν μπορώ να παραστώ σε μια προγραμματισμένη συνεδρία;"
+                data-en="What if I can't attend coaching sessions that have been scheduled?">
+          Τι γίνεται αν δεν μπορώ να παραστώ σε μια προγραμματισμένη συνεδρία;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Καταλαβαίνω ότι το πρόγραμμα ενός αθλητή μπορεί να αλλάξει ξαφνικά — αγώνες, ταξίδια, προπονήσεις. Με ειδοποίηση τουλάχιστον 24 ωρών, αναπρογραμματίζουμε τη συνεδρία χωρίς χρέωση."
+               data-en="I understand an athlete's schedule can change suddenly — matches, travel, training. With at least 24 hours' notice, we reschedule the session at no extra cost.">
+            Καταλαβαίνω ότι το πρόγραμμα ενός αθλητή μπορεί να αλλάξει ξαφνικά — αγώνες, ταξίδια, προπονήσεις. Με ειδοποίηση τουλάχιστον 24 ωρών, αναπρογραμματίζουμε τη συνεδρία χωρίς χρέωση.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false"
+                data-el="Άλλες ερωτήσεις;"
+                data-en="Any other questions?">
+          Άλλες ερωτήσεις;
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"
+               data-el="Συμπλήρωσε τη φόρμα αίτησης παρακάτω ή στείλε email απευθείας στο sportsmentalcoach@gmail.com και θα σου απαντήσω προσωπικά μέσα σε 24 ώρες."
+               data-en="Fill in the application form below or email directly to sportsmentalcoach@gmail.com, and I'll personally reply within 24 hours.">
+            Συμπλήρωσε τη φόρμα αίτησης παρακάτω ή στείλε email απευθείας στο sportsmentalcoach@gmail.com και θα σου απαντήσω προσωπικά μέσα σε 24 ώρες.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <h2 data-el="Αίτηση Συμμετοχής" data-en="Submit Your Application">Αίτηση Συμμετοχής</h2>
+      <p class="sub" data-el="Συμπλήρωσε τη φόρμα και θα επικοινωνήσω μαζί σου για να συζητήσουμε αν το πρόγραμμα είναι κατάλληλο για σένα."
+         data-en="Fill in the form and I'll get back to you to discuss whether the program is right for you.">
+        Συμπλήρωσε τη φόρμα και θα επικοινωνήσω μαζί σου για να συζητήσουμε αν το πρόγραμμα είναι κατάλληλο για σένα.
+      </p>
+      <form class="form" id="contact-form" novalidate>
+        <div>
+          <label for="name" data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</label>
+          <input type="text" id="name" name="name" required autocomplete="name"
+                 data-el-placeholder="π.χ. Γιώργος Παπαδόπουλος"
+                 data-en-placeholder="e.g. George Papadopoulos"
+                 placeholder="π.χ. Γιώργος Παπαδόπουλος">
+        </div>
+        <div>
+          <label for="email" data-el="Email" data-en="Email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email"
+                 placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="sport" data-el="Άθλημα / Ομάδα" data-en="Sport / Team">Άθλημα / Ομάδα</label>
+          <input type="text" id="sport" name="sport"
+                 data-el-placeholder="π.χ. Ποδόσφαιρο, ΠΑΕ ..."
+                 data-en-placeholder="e.g. Football, FC ..."
+                 placeholder="π.χ. Ποδόσφαιρο, ΠΑΕ ...">
+        </div>
+        <div>
+          <label for="message" data-el="Γιατί θέλεις να συμμετέχεις;" data-en="Why do you want to join?">Γιατί θέλεις να συμμετέχεις;</label>
+          <textarea id="message" name="message" required
+                    data-el-placeholder="Πες μου λίγα λόγια για σένα, το άθλημά σου και τι θέλεις να πετύχεις…"
+                    data-en-placeholder="Tell me about yourself, your sport, and what you want to achieve…"
+                    placeholder="Πες μου λίγα λόγια για σένα, το άθλημά σου και τι θέλεις να πετύχεις…"></textarea>
+        </div>
+        <button type="submit"
+                data-el="Υπέβαλε Αίτηση"
+                data-en="Submit Application">Υπέβαλε Αίτηση</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="social-row">
+      <a href="https://www.instagram.com/giorgos__antoniou10" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+    <p data-el="© 2026 Γιώργος Αντωνίου — Sports Mental Coach, Θεσσαλονίκη"
+       data-en="© 2026 George Antoniou — Sports Mental Coach, Thessaloniki">
+      © 2026 Γιώργος Αντωνίου — Sports Mental Coach, Θεσσαλονίκη
+    </p>
+    <p style="margin-top:8px; opacity:0.7;">
+      <a href="mailto:sportsmentalcoach@gmail.com">sportsmentalcoach@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://sportsmentalcoach.gr">sportsmentalcoach.gr</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ---------- Language toggle ----------
+  const elBtn = document.getElementById('lang-el');
+  const enBtn = document.getElementById('lang-en');
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-el]').forEach(el => {
+      const txt = el.getAttribute('data-' + lang);
+      if (txt === null) return;
+      // Allow safe HTML (we control these strings)
+      if (txt.indexOf('<') !== -1) el.innerHTML = txt;
+      else el.textContent = txt;
+    });
+    document.querySelectorAll('[data-el-placeholder]').forEach(el => {
+      const ph = el.getAttribute('data-' + lang + '-placeholder');
+      if (ph !== null) el.placeholder = ph;
+    });
+    elBtn.classList.toggle('active', lang === 'el');
+    enBtn.classList.toggle('active', lang === 'en');
+    elBtn.setAttribute('aria-pressed', lang === 'el');
+    enBtn.setAttribute('aria-pressed', lang === 'en');
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+
+  elBtn.addEventListener('click', () => setLang('el'));
+  enBtn.addEventListener('click', () => setLang('en'));
+
+  // Load saved language
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en') setLang('en');
+  } catch(e) {}
+
+  // ---------- Contact form (local — wire to Formspree later) ----------
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lang = document.documentElement.lang;
+    const data = new FormData(form);
+
+    if (!data.get('name') || !data.get('email') || !data.get('message')) {
+      status.style.color = '#ef4444';
+      status.textContent = lang === 'el'
+        ? 'Συμπλήρωσε όλα τα υποχρεωτικά πεδία.'
+        : 'Please fill in all required fields.';
+      return;
+    }
+
+    // For now: open default mail client as a temporary handler.
+    // Later: replace with Formspree/Web3Forms endpoint.
+    const subject = encodeURIComponent('Νέα Αίτηση Συμμετοχής — ' + data.get('name'));
+    const body = encodeURIComponent(
+      'Όνομα: ' + data.get('name') + '\n' +
+      'Email: ' + data.get('email') + '\n' +
+      'Άθλημα/Ομάδα: ' + (data.get('sport') || '-') + '\n\n' +
+      'Γιατί θέλει να συμμετέχει:\n' + data.get('message')
+    );
+    window.location.href = 'mailto:sportsmentalcoach@gmail.com?subject=' + subject + '&body=' + body;
+
+    status.style.color = '#22c55e';
+    status.textContent = lang === 'el'
+      ? 'Ανοίγει το email σου για να σταλεί η αίτηση… Ευχαριστώ!'
+      : 'Opening your email to send the application… Thank you!';
+    form.reset();
+  });
+
+  // ---------- Mobile nav (hamburger) ----------
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  function closeNav() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
+  // ---------- FAQ accordion ----------
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-question');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // Close all others (single-open behavior)
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      q.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // ---------- Reveal on scroll ----------
+  if ('IntersectionObserver' in window) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(s => io.observe(s));
+  }
+
+  // ---------- Count-up stats animation ----------
+  function animateCount(el, target) {
+    const suffix = target >= 10 ? '+' : '';
+    const duration = 1400;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      const value = Math.round(eased * target);
+      el.textContent = value + (t >= 1 ? suffix : '');
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    const nums = document.querySelectorAll('.stat-num[data-count]');
+    const numIO = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const target = parseInt(en.target.getAttribute('data-count'), 10) || 0;
+          animateCount(en.target, target);
+          numIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(n => numIO.observe(n));
+  }
+</script>
+
+</body>
+</html>

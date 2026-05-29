@@ -1,0 +1,5 @@
+# Netlify headers — extra privacy layer while site is in preview.
+# Remove this file when going live publicly.
+
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
